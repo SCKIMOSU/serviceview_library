@@ -1,0 +1,4 @@
+Django
+Faker
+pytest
+pytest-django

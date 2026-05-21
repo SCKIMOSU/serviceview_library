@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>대출 이력 — {{ book.title }}</title>
+    <style>
+        body { font-family: 'Segoe UI', '맑은 고딕', sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1f2937; }
+        h2   { color: #065A82; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
+        ul   { list-style: none; padding: 0; }
+        li   { padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .user   { font-weight: 700; color: #065A82; }
+        .when   { color: #4b5563; }
+        .returned { color: #16a34a; font-weight: 600; }
+        .pending  { color: #d97706; font-weight: 600; }
+        a    { color: #1C7293; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2>📖 대출 이력 — {{ book.title }}</h2>
+    <ul>
+    {% for h in histories %}
+        <li>
+            <span class="user">{{ h.user.username }}</span>
+            <span class="when">· {{ h.borrowed_at|date:"Y-m-d H:i" }}</span>
+            {% if h.returned_at %}
+                <span class="returned">( 반납: {{ h.returned_at|date:"Y-m-d" }} )</span>
+            {% else %}
+                <span class="pending">🕒 미반납</span>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+    <p><a href="{% url 'library:book_list' %}">← 책 목록으로</a></p>
+</body>
+</html>

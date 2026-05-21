@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>책 목록</title>
+    <style>
+        body { font-family: 'Segoe UI', '맑은 고딕', sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1f2937; }
+        h1   { color: #065A82; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
+        ul   { list-style: none; padding: 0; }
+        li   { padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 8px; }
+        li:hover { background: #f9fafb; }
+        a    { color: #1C7293; text-decoration: none; font-weight: 600; }
+        a:hover { text-decoration: underline; }
+        .author { color: #6b7280; font-weight: normal; font-size: 0.9em; margin-left: 8px; }
+        .empty { color: #9ca3af; }
+    </style>
+</head>
+<body>
+    <h1>📚 책 목록</h1>
+    <ul>
+    {% for book in books %}
+        <li>
+            <a href="{% url 'library:book_history' book.id %}">{{ book.title }}</a>
+            <span class="author">by {{ book.author }}</span>
+        </li>
+    {% empty %}
+        <li class="empty">등록된 책이 없습니다.</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
